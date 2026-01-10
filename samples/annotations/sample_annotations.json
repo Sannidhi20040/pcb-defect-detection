@@ -1,0 +1,1409 @@
+[
+  {
+    "image_name": "pcb_sample_01_annotated.jpg",
+    "inspection_report": {
+      "image_path": "pcb_yolo_dataset/images/test/Spur_test_0049.jpg",
+      "image_name": "Spur_test_0049.jpg",
+      "image_dimensions": {
+        "width": 3056,
+        "height": 2464
+      },
+      "inspection_status": "REJECT",
+      "quality_grade": "F",
+      "total_defects_detected": 4,
+      "defects": [
+        {
+          "defect_id": 1,
+          "defect_type": "Open_circuit",
+          "confidence": 0.1073,
+          "bounding_box": {
+            "x1": 645,
+            "y1": 576,
+            "x2": 2491,
+            "y2": 1888
+          },
+          "center_coordinates": {
+            "x": 1568,
+            "y": 1232
+          },
+          "dimensions": {
+            "width": 1846,
+            "height": 1312,
+            "area": 2421952
+          },
+          "severity": "Critical"
+        },
+        {
+          "defect_id": 2,
+          "defect_type": "Short",
+          "confidence": 0.1033,
+          "bounding_box": {
+            "x1": 666,
+            "y1": 578,
+            "x2": 2481,
+            "y2": 1881
+          },
+          "center_coordinates": {
+            "x": 1573,
+            "y": 1229
+          },
+          "dimensions": {
+            "width": 1815,
+            "height": 1303,
+            "area": 2364945
+          },
+          "severity": "Critical"
+        },
+        {
+          "defect_id": 3,
+          "defect_type": "Mouse_bite",
+          "confidence": 0.0888,
+          "bounding_box": {
+            "x1": 674,
+            "y1": 555,
+            "x2": 2485,
+            "y2": 1902
+          },
+          "center_coordinates": {
+            "x": 1579,
+            "y": 1228
+          },
+          "dimensions": {
+            "width": 1811,
+            "height": 1347,
+            "area": 2439417
+          },
+          "severity": "Critical"
+        },
+        {
+          "defect_id": 4,
+          "defect_type": "Spur",
+          "confidence": 0.0597,
+          "bounding_box": {
+            "x1": 674,
+            "y1": 646,
+            "x2": 2455,
+            "y2": 1947
+          },
+          "center_coordinates": {
+            "x": 1564,
+            "y": 1296
+          },
+          "dimensions": {
+            "width": 1781,
+            "height": 1301,
+            "area": 2317081
+          },
+          "severity": "Critical"
+        }
+      ],
+      "summary": {
+        "critical": 4,
+        "major": 0,
+        "minor": 0
+      }
+    }
+  },
+  {
+    "image_name": "pcb_sample_02_annotated.jpg",
+    "inspection_report": {
+      "image_path": "pcb_yolo_dataset/images/test/Open_circuit_test_0032.jpg",
+      "image_name": "Open_circuit_test_0032.jpg",
+      "image_dimensions": {
+        "width": 3034,
+        "height": 1586
+      },
+      "inspection_status": "REJECT",
+      "quality_grade": "F",
+      "total_defects_detected": 3,
+      "defects": [
+        {
+          "defect_id": 1,
+          "defect_type": "Spur",
+          "confidence": 0.1109,
+          "bounding_box": {
+            "x1": 669,
+            "y1": 330,
+            "x2": 2443,
+            "y2": 1224
+          },
+          "center_coordinates": {
+            "x": 1556,
+            "y": 777
+          },
+          "dimensions": {
+            "width": 1774,
+            "height": 894,
+            "area": 1585956
+          },
+          "severity": "Critical"
+        },
+        {
+          "defect_id": 2,
+          "defect_type": "Open_circuit",
+          "confidence": 0.1036,
+          "bounding_box": {
+            "x1": 676,
+            "y1": 327,
+            "x2": 2446,
+            "y2": 1221
+          },
+          "center_coordinates": {
+            "x": 1561,
+            "y": 774
+          },
+          "dimensions": {
+            "width": 1770,
+            "height": 894,
+            "area": 1582380
+          },
+          "severity": "Critical"
+        },
+        {
+          "defect_id": 3,
+          "defect_type": "Mouse_bite",
+          "confidence": 0.0929,
+          "bounding_box": {
+            "x1": 693,
+            "y1": 309,
+            "x2": 2456,
+            "y2": 1225
+          },
+          "center_coordinates": {
+            "x": 1574,
+            "y": 767
+          },
+          "dimensions": {
+            "width": 1763,
+            "height": 916,
+            "area": 1614908
+          },
+          "severity": "Critical"
+        }
+      ],
+      "summary": {
+        "critical": 3,
+        "major": 0,
+        "minor": 0
+      }
+    }
+  },
+  {
+    "image_name": "pcb_sample_03_annotated.jpg",
+    "inspection_report": {
+      "image_path": "pcb_yolo_dataset/images/test/Short_test_0038.jpg",
+      "image_name": "Short_test_0038.jpg",
+      "image_dimensions": {
+        "width": 2759,
+        "height": 2154
+      },
+      "inspection_status": "REJECT",
+      "quality_grade": "F",
+      "total_defects_detected": 4,
+      "defects": [
+        {
+          "defect_id": 1,
+          "defect_type": "Open_circuit",
+          "confidence": 0.1108,
+          "bounding_box": {
+            "x1": 652,
+            "y1": 517,
+            "x2": 2242,
+            "y2": 1718
+          },
+          "center_coordinates": {
+            "x": 1447,
+            "y": 1117
+          },
+          "dimensions": {
+            "width": 1590,
+            "height": 1201,
+            "area": 1909590
+          },
+          "severity": "Critical"
+        },
+        {
+          "defect_id": 2,
+          "defect_type": "Short",
+          "confidence": 0.1036,
+          "bounding_box": {
+            "x1": 665,
+            "y1": 527,
+            "x2": 2230,
+            "y2": 1696
+          },
+          "center_coordinates": {
+            "x": 1447,
+            "y": 1111
+          },
+          "dimensions": {
+            "width": 1565,
+            "height": 1169,
+            "area": 1829485
+          },
+          "severity": "Critical"
+        },
+        {
+          "defect_id": 3,
+          "defect_type": "Mouse_bite",
+          "confidence": 0.0933,
+          "bounding_box": {
+            "x1": 671,
+            "y1": 442,
+            "x2": 2232,
+            "y2": 1674
+          },
+          "center_coordinates": {
+            "x": 1451,
+            "y": 1058
+          },
+          "dimensions": {
+            "width": 1561,
+            "height": 1232,
+            "area": 1923152
+          },
+          "severity": "Critical"
+        },
+        {
+          "defect_id": 4,
+          "defect_type": "Spur",
+          "confidence": 0.0893,
+          "bounding_box": {
+            "x1": 671,
+            "y1": 509,
+            "x2": 2231,
+            "y2": 1718
+          },
+          "center_coordinates": {
+            "x": 1451,
+            "y": 1113
+          },
+          "dimensions": {
+            "width": 1560,
+            "height": 1209,
+            "area": 1886040
+          },
+          "severity": "Critical"
+        }
+      ],
+      "summary": {
+        "critical": 4,
+        "major": 0,
+        "minor": 0
+      }
+    }
+  },
+  {
+    "image_name": "pcb_sample_04_annotated.jpg",
+    "inspection_report": {
+      "image_path": "pcb_yolo_dataset/images/test/Mouse_bite_test_0014.jpg",
+      "image_name": "Mouse_bite_test_0014.jpg",
+      "image_dimensions": {
+        "width": 3034,
+        "height": 1586
+      },
+      "inspection_status": "REJECT",
+      "quality_grade": "F",
+      "total_defects_detected": 3,
+      "defects": [
+        {
+          "defect_id": 1,
+          "defect_type": "Spur",
+          "confidence": 0.1114,
+          "bounding_box": {
+            "x1": 670,
+            "y1": 330,
+            "x2": 2444,
+            "y2": 1224
+          },
+          "center_coordinates": {
+            "x": 1557,
+            "y": 777
+          },
+          "dimensions": {
+            "width": 1774,
+            "height": 894,
+            "area": 1585956
+          },
+          "severity": "Critical"
+        },
+        {
+          "defect_id": 2,
+          "defect_type": "Open_circuit",
+          "confidence": 0.1041,
+          "bounding_box": {
+            "x1": 676,
+            "y1": 327,
+            "x2": 2447,
+            "y2": 1221
+          },
+          "center_coordinates": {
+            "x": 1561,
+            "y": 774
+          },
+          "dimensions": {
+            "width": 1771,
+            "height": 894,
+            "area": 1583274
+          },
+          "severity": "Critical"
+        },
+        {
+          "defect_id": 3,
+          "defect_type": "Mouse_bite",
+          "confidence": 0.0933,
+          "bounding_box": {
+            "x1": 693,
+            "y1": 309,
+            "x2": 2456,
+            "y2": 1225
+          },
+          "center_coordinates": {
+            "x": 1574,
+            "y": 767
+          },
+          "dimensions": {
+            "width": 1763,
+            "height": 916,
+            "area": 1614908
+          },
+          "severity": "Critical"
+        }
+      ],
+      "summary": {
+        "critical": 3,
+        "major": 0,
+        "minor": 0
+      }
+    }
+  },
+  {
+    "image_name": "pcb_sample_05_annotated.jpg",
+    "inspection_report": {
+      "image_path": "pcb_yolo_dataset/images/test/Spurious_copper_test_0066.jpg",
+      "image_name": "Spurious_copper_test_0066.jpg",
+      "image_dimensions": {
+        "width": 3034,
+        "height": 1586
+      },
+      "inspection_status": "REJECT",
+      "quality_grade": "F",
+      "total_defects_detected": 3,
+      "defects": [
+        {
+          "defect_id": 1,
+          "defect_type": "Spur",
+          "confidence": 0.1115,
+          "bounding_box": {
+            "x1": 671,
+            "y1": 330,
+            "x2": 2442,
+            "y2": 1223
+          },
+          "center_coordinates": {
+            "x": 1556,
+            "y": 776
+          },
+          "dimensions": {
+            "width": 1771,
+            "height": 893,
+            "area": 1581503
+          },
+          "severity": "Critical"
+        },
+        {
+          "defect_id": 2,
+          "defect_type": "Open_circuit",
+          "confidence": 0.1042,
+          "bounding_box": {
+            "x1": 678,
+            "y1": 327,
+            "x2": 2446,
+            "y2": 1220
+          },
+          "center_coordinates": {
+            "x": 1562,
+            "y": 773
+          },
+          "dimensions": {
+            "width": 1768,
+            "height": 893,
+            "area": 1578824
+          },
+          "severity": "Critical"
+        },
+        {
+          "defect_id": 3,
+          "defect_type": "Mouse_bite",
+          "confidence": 0.0933,
+          "bounding_box": {
+            "x1": 694,
+            "y1": 309,
+            "x2": 2455,
+            "y2": 1225
+          },
+          "center_coordinates": {
+            "x": 1574,
+            "y": 767
+          },
+          "dimensions": {
+            "width": 1761,
+            "height": 916,
+            "area": 1613076
+          },
+          "severity": "Critical"
+        }
+      ],
+      "summary": {
+        "critical": 3,
+        "major": 0,
+        "minor": 0
+      }
+    }
+  },
+  {
+    "image_name": "pcb_sample_06_annotated.jpg",
+    "inspection_report": {
+      "image_path": "pcb_yolo_dataset/images/test/Missing_hole_test_0011.jpg",
+      "image_name": "Missing_hole_test_0011.jpg",
+      "image_dimensions": {
+        "width": 3034,
+        "height": 1586
+      },
+      "inspection_status": "REJECT",
+      "quality_grade": "F",
+      "total_defects_detected": 3,
+      "defects": [
+        {
+          "defect_id": 1,
+          "defect_type": "Spur",
+          "confidence": 0.112,
+          "bounding_box": {
+            "x1": 671,
+            "y1": 329,
+            "x2": 2443,
+            "y2": 1224
+          },
+          "center_coordinates": {
+            "x": 1557,
+            "y": 776
+          },
+          "dimensions": {
+            "width": 1772,
+            "height": 895,
+            "area": 1585940
+          },
+          "severity": "Critical"
+        },
+        {
+          "defect_id": 2,
+          "defect_type": "Open_circuit",
+          "confidence": 0.1048,
+          "bounding_box": {
+            "x1": 678,
+            "y1": 326,
+            "x2": 2445,
+            "y2": 1220
+          },
+          "center_coordinates": {
+            "x": 1561,
+            "y": 773
+          },
+          "dimensions": {
+            "width": 1767,
+            "height": 894,
+            "area": 1579698
+          },
+          "severity": "Critical"
+        },
+        {
+          "defect_id": 3,
+          "defect_type": "Mouse_bite",
+          "confidence": 0.0938,
+          "bounding_box": {
+            "x1": 694,
+            "y1": 309,
+            "x2": 2455,
+            "y2": 1226
+          },
+          "center_coordinates": {
+            "x": 1574,
+            "y": 767
+          },
+          "dimensions": {
+            "width": 1761,
+            "height": 917,
+            "area": 1614837
+          },
+          "severity": "Critical"
+        }
+      ],
+      "summary": {
+        "critical": 3,
+        "major": 0,
+        "minor": 0
+      }
+    }
+  },
+  {
+    "image_name": "pcb_sample_07_annotated.jpg",
+    "inspection_report": {
+      "image_path": "pcb_yolo_dataset/images/test/Spur_test_0050.jpg",
+      "image_name": "Spur_test_0050.jpg",
+      "image_dimensions": {
+        "width": 2529,
+        "height": 2530
+      },
+      "inspection_status": "REJECT",
+      "quality_grade": "F",
+      "total_defects_detected": 2,
+      "defects": [
+        {
+          "defect_id": 1,
+          "defect_type": "Open_circuit",
+          "confidence": 0.0853,
+          "bounding_box": {
+            "x1": 576,
+            "y1": 544,
+            "x2": 2043,
+            "y2": 1911
+          },
+          "center_coordinates": {
+            "x": 1309,
+            "y": 1227
+          },
+          "dimensions": {
+            "width": 1467,
+            "height": 1367,
+            "area": 2005389
+          },
+          "severity": "Critical"
+        },
+        {
+          "defect_id": 2,
+          "defect_type": "Short",
+          "confidence": 0.0722,
+          "bounding_box": {
+            "x1": 514,
+            "y1": 626,
+            "x2": 1939,
+            "y2": 2003
+          },
+          "center_coordinates": {
+            "x": 1226,
+            "y": 1314
+          },
+          "dimensions": {
+            "width": 1425,
+            "height": 1377,
+            "area": 1962225
+          },
+          "severity": "Critical"
+        }
+      ],
+      "summary": {
+        "critical": 2,
+        "major": 0,
+        "minor": 0
+      }
+    }
+  },
+  {
+    "image_name": "pcb_sample_08_annotated.jpg",
+    "inspection_report": {
+      "image_path": "pcb_yolo_dataset/images/test/Spur_test_0052.jpg",
+      "image_name": "Spur_test_0052.jpg",
+      "image_dimensions": {
+        "width": 3056,
+        "height": 2464
+      },
+      "inspection_status": "REJECT",
+      "quality_grade": "F",
+      "total_defects_detected": 4,
+      "defects": [
+        {
+          "defect_id": 1,
+          "defect_type": "Open_circuit",
+          "confidence": 0.107,
+          "bounding_box": {
+            "x1": 645,
+            "y1": 575,
+            "x2": 2492,
+            "y2": 1889
+          },
+          "center_coordinates": {
+            "x": 1568,
+            "y": 1232
+          },
+          "dimensions": {
+            "width": 1847,
+            "height": 1314,
+            "area": 2426958
+          },
+          "severity": "Critical"
+        },
+        {
+          "defect_id": 2,
+          "defect_type": "Short",
+          "confidence": 0.103,
+          "bounding_box": {
+            "x1": 665,
+            "y1": 578,
+            "x2": 2481,
+            "y2": 1881
+          },
+          "center_coordinates": {
+            "x": 1573,
+            "y": 1229
+          },
+          "dimensions": {
+            "width": 1816,
+            "height": 1303,
+            "area": 2366248
+          },
+          "severity": "Critical"
+        },
+        {
+          "defect_id": 3,
+          "defect_type": "Mouse_bite",
+          "confidence": 0.0884,
+          "bounding_box": {
+            "x1": 674,
+            "y1": 554,
+            "x2": 2485,
+            "y2": 1902
+          },
+          "center_coordinates": {
+            "x": 1579,
+            "y": 1228
+          },
+          "dimensions": {
+            "width": 1811,
+            "height": 1348,
+            "area": 2441228
+          },
+          "severity": "Critical"
+        },
+        {
+          "defect_id": 4,
+          "defect_type": "Spur",
+          "confidence": 0.0594,
+          "bounding_box": {
+            "x1": 673,
+            "y1": 646,
+            "x2": 2455,
+            "y2": 1947
+          },
+          "center_coordinates": {
+            "x": 1564,
+            "y": 1296
+          },
+          "dimensions": {
+            "width": 1782,
+            "height": 1301,
+            "area": 2318382
+          },
+          "severity": "Critical"
+        }
+      ],
+      "summary": {
+        "critical": 4,
+        "major": 0,
+        "minor": 0
+      }
+    }
+  },
+  {
+    "image_name": "pcb_sample_09_annotated.jpg",
+    "inspection_report": {
+      "image_path": "pcb_yolo_dataset/images/test/Spur_test_0054.jpg",
+      "image_name": "Spur_test_0054.jpg",
+      "image_dimensions": {
+        "width": 2775,
+        "height": 2159
+      },
+      "inspection_status": "REJECT",
+      "quality_grade": "F",
+      "total_defects_detected": 4,
+      "defects": [
+        {
+          "defect_id": 1,
+          "defect_type": "Open_circuit",
+          "confidence": 0.1026,
+          "bounding_box": {
+            "x1": 658,
+            "y1": 439,
+            "x2": 2246,
+            "y2": 1648
+          },
+          "center_coordinates": {
+            "x": 1452,
+            "y": 1043
+          },
+          "dimensions": {
+            "width": 1588,
+            "height": 1209,
+            "area": 1919892
+          },
+          "severity": "Critical"
+        },
+        {
+          "defect_id": 2,
+          "defect_type": "Mouse_bite",
+          "confidence": 0.0965,
+          "bounding_box": {
+            "x1": 675,
+            "y1": 431,
+            "x2": 2238,
+            "y2": 1655
+          },
+          "center_coordinates": {
+            "x": 1456,
+            "y": 1043
+          },
+          "dimensions": {
+            "width": 1563,
+            "height": 1224,
+            "area": 1913112
+          },
+          "severity": "Critical"
+        },
+        {
+          "defect_id": 3,
+          "defect_type": "Short",
+          "confidence": 0.0854,
+          "bounding_box": {
+            "x1": 659,
+            "y1": 504,
+            "x2": 2238,
+            "y2": 1675
+          },
+          "center_coordinates": {
+            "x": 1448,
+            "y": 1089
+          },
+          "dimensions": {
+            "width": 1579,
+            "height": 1171,
+            "area": 1849009
+          },
+          "severity": "Critical"
+        },
+        {
+          "defect_id": 4,
+          "defect_type": "Spur",
+          "confidence": 0.0779,
+          "bounding_box": {
+            "x1": 665,
+            "y1": 487,
+            "x2": 2245,
+            "y2": 1692
+          },
+          "center_coordinates": {
+            "x": 1455,
+            "y": 1089
+          },
+          "dimensions": {
+            "width": 1580,
+            "height": 1205,
+            "area": 1903900
+          },
+          "severity": "Critical"
+        }
+      ],
+      "summary": {
+        "critical": 4,
+        "major": 0,
+        "minor": 0
+      }
+    }
+  },
+  {
+    "image_name": "pcb_sample_10_annotated.jpg",
+    "inspection_report": {
+      "image_path": "pcb_yolo_dataset/images/test/Missing_hole_test_0006.jpg",
+      "image_name": "Missing_hole_test_0006.jpg",
+      "image_dimensions": {
+        "width": 2904,
+        "height": 1921
+      },
+      "inspection_status": "REJECT",
+      "quality_grade": "F",
+      "total_defects_detected": 4,
+      "defects": [
+        {
+          "defect_id": 1,
+          "defect_type": "Open_circuit",
+          "confidence": 0.1013,
+          "bounding_box": {
+            "x1": 682,
+            "y1": 441,
+            "x2": 2301,
+            "y2": 1539
+          },
+          "center_coordinates": {
+            "x": 1491,
+            "y": 990
+          },
+          "dimensions": {
+            "width": 1619,
+            "height": 1098,
+            "area": 1777662
+          },
+          "severity": "Critical"
+        },
+        {
+          "defect_id": 2,
+          "defect_type": "Mouse_bite",
+          "confidence": 0.0957,
+          "bounding_box": {
+            "x1": 739,
+            "y1": 404,
+            "x2": 2289,
+            "y2": 1501
+          },
+          "center_coordinates": {
+            "x": 1514,
+            "y": 952
+          },
+          "dimensions": {
+            "width": 1550,
+            "height": 1097,
+            "area": 1700350
+          },
+          "severity": "Critical"
+        },
+        {
+          "defect_id": 3,
+          "defect_type": "Short",
+          "confidence": 0.0945,
+          "bounding_box": {
+            "x1": 683,
+            "y1": 454,
+            "x2": 2288,
+            "y2": 1529
+          },
+          "center_coordinates": {
+            "x": 1485,
+            "y": 991
+          },
+          "dimensions": {
+            "width": 1605,
+            "height": 1075,
+            "area": 1725375
+          },
+          "severity": "Critical"
+        },
+        {
+          "defect_id": 4,
+          "defect_type": "Missing_hole",
+          "confidence": 0.0886,
+          "bounding_box": {
+            "x1": 699,
+            "y1": 436,
+            "x2": 2302,
+            "y2": 1539
+          },
+          "center_coordinates": {
+            "x": 1500,
+            "y": 987
+          },
+          "dimensions": {
+            "width": 1603,
+            "height": 1103,
+            "area": 1768109
+          },
+          "severity": "Critical"
+        }
+      ],
+      "summary": {
+        "critical": 4,
+        "major": 0,
+        "minor": 0
+      }
+    }
+  },
+  {
+    "image_name": "pcb_sample_11_annotated.jpg",
+    "inspection_report": {
+      "image_path": "pcb_yolo_dataset/images/test/Open_circuit_test_0033.jpg",
+      "image_name": "Open_circuit_test_0033.jpg",
+      "image_dimensions": {
+        "width": 3034,
+        "height": 1586
+      },
+      "inspection_status": "REJECT",
+      "quality_grade": "F",
+      "total_defects_detected": 3,
+      "defects": [
+        {
+          "defect_id": 1,
+          "defect_type": "Spur",
+          "confidence": 0.1114,
+          "bounding_box": {
+            "x1": 670,
+            "y1": 330,
+            "x2": 2445,
+            "y2": 1224
+          },
+          "center_coordinates": {
+            "x": 1557,
+            "y": 777
+          },
+          "dimensions": {
+            "width": 1775,
+            "height": 894,
+            "area": 1586850
+          },
+          "severity": "Critical"
+        },
+        {
+          "defect_id": 2,
+          "defect_type": "Open_circuit",
+          "confidence": 0.1041,
+          "bounding_box": {
+            "x1": 676,
+            "y1": 327,
+            "x2": 2447,
+            "y2": 1221
+          },
+          "center_coordinates": {
+            "x": 1561,
+            "y": 774
+          },
+          "dimensions": {
+            "width": 1771,
+            "height": 894,
+            "area": 1583274
+          },
+          "severity": "Critical"
+        },
+        {
+          "defect_id": 3,
+          "defect_type": "Mouse_bite",
+          "confidence": 0.0933,
+          "bounding_box": {
+            "x1": 693,
+            "y1": 309,
+            "x2": 2457,
+            "y2": 1225
+          },
+          "center_coordinates": {
+            "x": 1575,
+            "y": 767
+          },
+          "dimensions": {
+            "width": 1764,
+            "height": 916,
+            "area": 1615824
+          },
+          "severity": "Critical"
+        }
+      ],
+      "summary": {
+        "critical": 3,
+        "major": 0,
+        "minor": 0
+      }
+    }
+  },
+  {
+    "image_name": "pcb_sample_12_annotated.jpg",
+    "inspection_report": {
+      "image_path": "pcb_yolo_dataset/images/test/Missing_hole_test_0005.jpg",
+      "image_name": "Missing_hole_test_0005.jpg",
+      "image_dimensions": {
+        "width": 2759,
+        "height": 2154
+      },
+      "inspection_status": "REJECT",
+      "quality_grade": "F",
+      "total_defects_detected": 4,
+      "defects": [
+        {
+          "defect_id": 1,
+          "defect_type": "Open_circuit",
+          "confidence": 0.1104,
+          "bounding_box": {
+            "x1": 652,
+            "y1": 517,
+            "x2": 2243,
+            "y2": 1717
+          },
+          "center_coordinates": {
+            "x": 1447,
+            "y": 1117
+          },
+          "dimensions": {
+            "width": 1591,
+            "height": 1200,
+            "area": 1909200
+          },
+          "severity": "Critical"
+        },
+        {
+          "defect_id": 2,
+          "defect_type": "Short",
+          "confidence": 0.1032,
+          "bounding_box": {
+            "x1": 664,
+            "y1": 526,
+            "x2": 2231,
+            "y2": 1696
+          },
+          "center_coordinates": {
+            "x": 1447,
+            "y": 1111
+          },
+          "dimensions": {
+            "width": 1567,
+            "height": 1170,
+            "area": 1833390
+          },
+          "severity": "Critical"
+        },
+        {
+          "defect_id": 3,
+          "defect_type": "Mouse_bite",
+          "confidence": 0.0934,
+          "bounding_box": {
+            "x1": 670,
+            "y1": 442,
+            "x2": 2234,
+            "y2": 1674
+          },
+          "center_coordinates": {
+            "x": 1452,
+            "y": 1058
+          },
+          "dimensions": {
+            "width": 1564,
+            "height": 1232,
+            "area": 1926848
+          },
+          "severity": "Critical"
+        },
+        {
+          "defect_id": 4,
+          "defect_type": "Spur",
+          "confidence": 0.089,
+          "bounding_box": {
+            "x1": 670,
+            "y1": 508,
+            "x2": 2233,
+            "y2": 1718
+          },
+          "center_coordinates": {
+            "x": 1451,
+            "y": 1113
+          },
+          "dimensions": {
+            "width": 1563,
+            "height": 1210,
+            "area": 1891230
+          },
+          "severity": "Critical"
+        }
+      ],
+      "summary": {
+        "critical": 4,
+        "major": 0,
+        "minor": 0
+      }
+    }
+  },
+  {
+    "image_name": "pcb_sample_13_annotated.jpg",
+    "inspection_report": {
+      "image_path": "pcb_yolo_dataset/images/test/Spur_test_0055.jpg",
+      "image_name": "Spur_test_0055.jpg",
+      "image_dimensions": {
+        "width": 2868,
+        "height": 2316
+      },
+      "inspection_status": "REJECT",
+      "quality_grade": "F",
+      "total_defects_detected": 4,
+      "defects": [
+        {
+          "defect_id": 1,
+          "defect_type": "Open_circuit",
+          "confidence": 0.1137,
+          "bounding_box": {
+            "x1": 657,
+            "y1": 569,
+            "x2": 2328,
+            "y2": 1786
+          },
+          "center_coordinates": {
+            "x": 1492,
+            "y": 1177
+          },
+          "dimensions": {
+            "width": 1671,
+            "height": 1217,
+            "area": 2033607
+          },
+          "severity": "Critical"
+        },
+        {
+          "defect_id": 2,
+          "defect_type": "Mouse_bite",
+          "confidence": 0.1023,
+          "bounding_box": {
+            "x1": 677,
+            "y1": 559,
+            "x2": 2324,
+            "y2": 1794
+          },
+          "center_coordinates": {
+            "x": 1500,
+            "y": 1176
+          },
+          "dimensions": {
+            "width": 1647,
+            "height": 1235,
+            "area": 2034045
+          },
+          "severity": "Critical"
+        },
+        {
+          "defect_id": 3,
+          "defect_type": "Short",
+          "confidence": 0.0745,
+          "bounding_box": {
+            "x1": 662,
+            "y1": 636,
+            "x2": 2321,
+            "y2": 1818
+          },
+          "center_coordinates": {
+            "x": 1491,
+            "y": 1227
+          },
+          "dimensions": {
+            "width": 1659,
+            "height": 1182,
+            "area": 1960938
+          },
+          "severity": "Major"
+        },
+        {
+          "defect_id": 4,
+          "defect_type": "Spur",
+          "confidence": 0.0697,
+          "bounding_box": {
+            "x1": 673,
+            "y1": 619,
+            "x2": 2326,
+            "y2": 1840
+          },
+          "center_coordinates": {
+            "x": 1499,
+            "y": 1229
+          },
+          "dimensions": {
+            "width": 1653,
+            "height": 1221,
+            "area": 2018313
+          },
+          "severity": "Critical"
+        }
+      ],
+      "summary": {
+        "critical": 3,
+        "major": 1,
+        "minor": 0
+      }
+    }
+  },
+  {
+    "image_name": "pcb_sample_14_annotated.jpg",
+    "inspection_report": {
+      "image_path": "pcb_yolo_dataset/images/test/Mouse_bite_test_0012.jpg",
+      "image_name": "Mouse_bite_test_0012.jpg",
+      "image_dimensions": {
+        "width": 3034,
+        "height": 1586
+      },
+      "inspection_status": "REJECT",
+      "quality_grade": "F",
+      "total_defects_detected": 3,
+      "defects": [
+        {
+          "defect_id": 1,
+          "defect_type": "Spur",
+          "confidence": 0.1111,
+          "bounding_box": {
+            "x1": 669,
+            "y1": 330,
+            "x2": 2444,
+            "y2": 1224
+          },
+          "center_coordinates": {
+            "x": 1556,
+            "y": 777
+          },
+          "dimensions": {
+            "width": 1775,
+            "height": 894,
+            "area": 1586850
+          },
+          "severity": "Critical"
+        },
+        {
+          "defect_id": 2,
+          "defect_type": "Open_circuit",
+          "confidence": 0.1038,
+          "bounding_box": {
+            "x1": 676,
+            "y1": 327,
+            "x2": 2447,
+            "y2": 1221
+          },
+          "center_coordinates": {
+            "x": 1561,
+            "y": 774
+          },
+          "dimensions": {
+            "width": 1771,
+            "height": 894,
+            "area": 1583274
+          },
+          "severity": "Critical"
+        },
+        {
+          "defect_id": 3,
+          "defect_type": "Mouse_bite",
+          "confidence": 0.0931,
+          "bounding_box": {
+            "x1": 693,
+            "y1": 309,
+            "x2": 2456,
+            "y2": 1225
+          },
+          "center_coordinates": {
+            "x": 1574,
+            "y": 767
+          },
+          "dimensions": {
+            "width": 1763,
+            "height": 916,
+            "area": 1614908
+          },
+          "severity": "Critical"
+        }
+      ],
+      "summary": {
+        "critical": 3,
+        "major": 0,
+        "minor": 0
+      }
+    }
+  },
+  {
+    "image_name": "pcb_sample_15_annotated.jpg",
+    "inspection_report": {
+      "image_path": "pcb_yolo_dataset/images/test/Missing_hole_test_0001.jpg",
+      "image_name": "Missing_hole_test_0001.jpg",
+      "image_dimensions": {
+        "width": 3056,
+        "height": 2464
+      },
+      "inspection_status": "REJECT",
+      "quality_grade": "F",
+      "total_defects_detected": 4,
+      "defects": [
+        {
+          "defect_id": 1,
+          "defect_type": "Open_circuit",
+          "confidence": 0.1075,
+          "bounding_box": {
+            "x1": 645,
+            "y1": 577,
+            "x2": 2491,
+            "y2": 1888
+          },
+          "center_coordinates": {
+            "x": 1568,
+            "y": 1232
+          },
+          "dimensions": {
+            "width": 1846,
+            "height": 1311,
+            "area": 2420106
+          },
+          "severity": "Critical"
+        },
+        {
+          "defect_id": 2,
+          "defect_type": "Short",
+          "confidence": 0.1035,
+          "bounding_box": {
+            "x1": 665,
+            "y1": 579,
+            "x2": 2480,
+            "y2": 1881
+          },
+          "center_coordinates": {
+            "x": 1572,
+            "y": 1230
+          },
+          "dimensions": {
+            "width": 1815,
+            "height": 1302,
+            "area": 2363130
+          },
+          "severity": "Critical"
+        },
+        {
+          "defect_id": 3,
+          "defect_type": "Mouse_bite",
+          "confidence": 0.0892,
+          "bounding_box": {
+            "x1": 675,
+            "y1": 555,
+            "x2": 2484,
+            "y2": 1902
+          },
+          "center_coordinates": {
+            "x": 1579,
+            "y": 1228
+          },
+          "dimensions": {
+            "width": 1809,
+            "height": 1347,
+            "area": 2436723
+          },
+          "severity": "Critical"
+        },
+        {
+          "defect_id": 4,
+          "defect_type": "Spur",
+          "confidence": 0.0599,
+          "bounding_box": {
+            "x1": 674,
+            "y1": 646,
+            "x2": 2454,
+            "y2": 1946
+          },
+          "center_coordinates": {
+            "x": 1564,
+            "y": 1296
+          },
+          "dimensions": {
+            "width": 1780,
+            "height": 1300,
+            "area": 2314000
+          },
+          "severity": "Critical"
+        }
+      ],
+      "summary": {
+        "critical": 4,
+        "major": 0,
+        "minor": 0
+      }
+    }
+  }
+]

@@ -1,0 +1,12 @@
+names:
+- Missing_hole
+- Mouse_bite
+- Open_circuit
+- Short
+- Spur
+- Spurious_copper
+nc: 6
+path: /kaggle/working/pcb_yolo_dataset
+test: images/test
+train: images/train
+val: images/val
