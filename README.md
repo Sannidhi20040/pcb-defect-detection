@@ -132,7 +132,7 @@ The model can be deployed as:
 
 ## 👥 Author
 
-[Your Name]
+Sannidhi D Math
 
 ---
 
