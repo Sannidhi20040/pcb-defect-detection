@@ -74,8 +74,10 @@ def image_size(path: Path) -> tuple[int, int] | None:
 
 
 def load_voc(root: Path, problems: list[str]) -> list[Sample]:
-    xmls = sorted(root.rglob("*.xml"))
-    images = index_images(root)
+    # rotation/ and PCB_USED/ are extra copies / templates, not part of the labelled set
+    skip = {"rotation", "PCB_USED"}
+    xmls = sorted(p for p in root.rglob("*.xml") if not skip & set(p.parts))
+    images = {k: v for k, v in index_images(root).items() if not skip & set(v.parts)}
     samples = []
     for xp in xmls:
         try:
@@ -96,7 +98,10 @@ def load_voc(root: Path, problems: list[str]) -> list[Sample]:
                 problems.append(f"{xp}: object without bndbox")
                 continue
             vals = [float(bb.findtext(k, "nan")) for k in ("xmin", "ymin", "xmax", "ymax")]
-            s.boxes.append(Box(obj.findtext("name", "?").strip(), *vals))
+            raw = obj.findtext("name", "?").strip()
+            # PKU XML uses lowercase names ("missing_hole"); map them onto the canonical spelling
+            name = next((n for n in DEFAULT_NAMES if n.lower() == raw.lower()), raw)
+            s.boxes.append(Box(name, *vals))
         samples.append(s)
     return samples
 
@@ -173,8 +178,9 @@ def check_sample(s: Sample, known: set[str], fmt: str, problems: list[str]) -> N
             )
         if s.width and (b.x2 - b.x1) * (b.y2 - b.y1) > 0.25 * s.width * s.height:
             problems.append(f"{tag}: box covers >25% of the image ({b.cls}); suspicious for small PCB defects")
-    if fmt == "voc" and s.group in known:
-        wrong = {b.cls for b in s.boxes} - {s.group}
+    group = next((n for n in known if n.lower() == s.group.lower()), s.group)
+    if fmt == "voc" and group in known:
+        wrong = {b.cls for b in s.boxes} - {group}
         if wrong:
             problems.append(f"{tag}: in folder '{s.group}' but contains classes {sorted(wrong)}")
 
