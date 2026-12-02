@@ -5,7 +5,7 @@ PKU boards are about 3000x1600 px and most defects are a few tens of pixels wide
 Resizing a whole board to 640 shrinks each defect by ~5x; tiling keeps native resolution.
 
 For each split in --splits:
-  - every image is cut into --tile x --tile windows with --overlap fractional overlap
+  - every image is cut into --tile x --tile windows sharing --overlap-px pixels with each neighbour
     (the last row/column is shifted back so it ends exactly at the image border)
   - a box is kept in a tile if at least --min-visibility of its area falls inside it,
     and is clipped to the tile
@@ -52,7 +52,8 @@ def main() -> int:
     ap.add_argument("--src", type=Path, required=True, help="prepared full-image dataset root (from prepare_data.py)")
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--tile", type=int, default=640)
-    ap.add_argument("--overlap", type=float, default=0.2)
+    ap.add_argument("--overlap-px", type=int, default=192,
+                    help="pixels shared by neighbouring tiles; 192 keeps any box up to 192 px wide whole in some tile")
     ap.add_argument("--min-visibility", type=float, default=0.5)
     ap.add_argument("--empty-ratio", type=float, default=0.25, help="empty tiles kept per non-empty tile")
     ap.add_argument("--splits", nargs="+", default=["train", "val"])
@@ -75,7 +76,7 @@ def main() -> int:
             im = cv2.imread(str(img))
             h, w = im.shape[:2]
             cls, xyxy = read_yolo(args.src / "labels" / split / f"{img.stem}.txt", w, h)
-            for win in tile_grid(w, h, args.tile, args.overlap):
+            for win in tile_grid(w, h, args.tile, args.overlap_px):
                 tc, tb = boxes_in_window(cls, xyxy, win, args.min_visibility)
                 (plan_full if len(tc) else plan_empty).append((img, win, tc, tb))
         k = min(len(plan_empty), int(round(args.empty_ratio * len(plan_full))))
@@ -99,7 +100,7 @@ def main() -> int:
     with open(args.out / "tiles.csv", "w", newline="") as f:
         csv.writer(f).writerows([["tile", "split", "source_image", "x0", "y0", "width", "height", "n_boxes"]] + rows)
     write_data_yaml(args.out, splits=args.splits)
-    meta = {k: getattr(args, k) for k in ("tile", "overlap", "min_visibility", "empty_ratio", "seed")}
+    meta = {k: getattr(args, k) for k in ("tile", "overlap_px", "min_visibility", "empty_ratio", "seed")}
     (args.out / "tile_summary.json").write_text(json.dumps({"params": meta, "splits": stats}, indent=2))
     print(f"Wrote {args.out / 'data.yaml'}")
     return 0

@@ -62,22 +62,25 @@ def write_yolo(path: Path, cls: np.ndarray, xyxy: np.ndarray, w: int, h: int) ->
     path.write_text("\n".join(lines) + ("\n" if lines else ""))
 
 
-def axis_starts(length: int, tile: int, overlap: float) -> list[int]:
-    """Tile start offsets covering [0, length); the last tile is pushed back to end at the border."""
+def axis_starts(length: int, tile: int, overlap_px: int) -> list[int]:
+    """Tile start offsets covering [0, length) with neighbours sharing `overlap_px` pixels.
+    The last tile is pushed back to end at the border, so its overlap can be larger."""
+    if not 0 <= overlap_px < tile:
+        raise ValueError(f"overlap_px must be in [0, {tile}), got {overlap_px}")
     if length <= tile:
         return [0]
-    step = max(1, int(round(tile * (1 - overlap))))
+    step = tile - overlap_px
     starts = list(range(0, length - tile, step))
     starts.append(length - tile)
     return sorted(set(starts))
 
 
-def tile_grid(w: int, h: int, tile: int, overlap: float) -> list[tuple[int, int, int, int]]:
+def tile_grid(w: int, h: int, tile: int, overlap_px: int) -> list[tuple[int, int, int, int]]:
     """List of (x0, y0, x1, y1) windows. Images smaller than `tile` give one window of the image size."""
     return [
         (x0, y0, min(x0 + tile, w), min(y0 + tile, h))
-        for y0 in axis_starts(h, tile, overlap)
-        for x0 in axis_starts(w, tile, overlap)
+        for y0 in axis_starts(h, tile, overlap_px)
+        for x0 in axis_starts(w, tile, overlap_px)
     ]
 
 

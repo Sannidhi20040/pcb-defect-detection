@@ -5,7 +5,7 @@ Modes
   full   whole boards at --imgsz (config A). Predictions come from the stock Ultralytics
          validator (model.val with save_txt/save_conf), so A's numbers are the validator's numbers.
          They are also re-scored with the code below and both are stored; they should agree.
-  tiled  cut each board into --tile windows with --overlap, predict every window, shift boxes
+  tiled  cut each board into --tile windows with --overlap-px, predict every window, shift boxes
          back to board coordinates and merge duplicates across windows (config B).
 
 Scoring is identical for both modes and uses Ultralytics' own code: predictions are matched
@@ -61,7 +61,7 @@ def predict_full(model, img, a):
 def predict_windows(model, img, a):
     """Raw per-window predictions shifted to board coordinates, before cross-window merging."""
     h, w = img.shape[:2]
-    wins = tile_grid(w, h, a.tile, a.overlap)
+    wins = tile_grid(w, h, a.tile, a.overlap_px)
     boxes, confs, clss = [], [], []
     for i in range(0, len(wins), a.batch):
         chunk = wins[i : i + a.batch]
@@ -202,7 +202,7 @@ def main() -> int:
     ap.add_argument("--run", required=True, help="name used in output files, e.g. A or B")
     ap.add_argument("--imgsz", type=int, default=1280, help="full mode: inference size")
     ap.add_argument("--tile", type=int, default=640)
-    ap.add_argument("--overlap", type=float, default=0.2)
+    ap.add_argument("--overlap-px", type=int, default=192)
     ap.add_argument("--merge", nargs="+", default=["nms:0.5"], help="tiled mode: one or more method:threshold")
     ap.add_argument("--conf", type=float, default=0.001, help="same as the Ultralytics validator default")
     ap.add_argument("--iou", type=float, default=0.7, help="per-window NMS IoU, Ultralytics validator default")
@@ -285,7 +285,7 @@ def main() -> int:
             "weights": str(a.weights),
             "settings": {
                 "mode": a.mode, "imgsz": a.imgsz if a.mode == "full" else a.tile, "tile": a.tile if a.mode == "tiled" else None,
-                "overlap": a.overlap if a.mode == "tiled" else None, "merge": None if method == "full" else f"{method}:{thr:g}",
+                "overlap_px": a.overlap_px if a.mode == "tiled" else None, "merge": None if method == "full" else f"{method}:{thr:g}",
                 "conf": a.conf, "nms_iou": a.iou, "max_det": a.max_det,
             },
             "pipeline": metrics_to_dict(score(samples, names), names),
