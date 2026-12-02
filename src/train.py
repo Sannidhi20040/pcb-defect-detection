@@ -12,6 +12,11 @@ AdamW or SGD depending on the iteration count, which would differ between A and 
 The best checkpoint is chosen on the val split by Ultralytics' fitness (mAP50-95 in the
 pinned version). The test split is not used here.
 
+--deadline (a Unix time) is a safety stop for batch jobs with a fixed time budget: after each
+epoch, if the next epoch is not expected to finish before the deadline, training stops early,
+the usual final validation of best.pt still runs, and train_meta.json records
+"stopped_by_deadline": true. Without --deadline the run follows --epochs and --patience only.
+
 Outputs copied to <out>/<name>/: best.pt, results.csv, args.yaml, results.png, train_meta.json.
 """
 
@@ -19,6 +24,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import platform
 import shutil
 import sys
@@ -56,6 +62,7 @@ def main() -> int:
     ap.add_argument("--project", type=Path, default=Path("runs"))
     ap.add_argument("--name", help="run name (default: config_A / config_B)")
     ap.add_argument("--out", type=Path, default=Path("results/train"))
+    ap.add_argument("--deadline", type=float, help="Unix time; stop after the last epoch expected to finish before it")
     args = ap.parse_args()
 
     from ultralytics import YOLO, __version__ as ul_version
@@ -70,6 +77,19 @@ def main() -> int:
 
     model = YOLO(args.model)
     t0 = time.time()
+    guard = {"stopped_by_deadline": False, "last_end": t0, "longest_epoch_s": 0.0}
+    if args.deadline:
+        def deadline_guard(trainer):
+            now = time.time()
+            guard["longest_epoch_s"] = max(guard["longest_epoch_s"], now - guard["last_end"])
+            guard["last_end"] = now
+            if not trainer.stop and now + guard["longest_epoch_s"] > args.deadline:
+                trainer.stop = True
+                guard["stopped_by_deadline"] = True
+                print(f"Deadline guard: stopping after epoch {trainer.epoch + 1}; "
+                      f"{(args.deadline - now) / 60:.0f} min left, longest epoch {guard['longest_epoch_s'] / 60:.1f} min")
+
+        model.add_callback("on_fit_epoch_end", deadline_guard)
     model.train(
         data=str(args.data.resolve()),
         **cfg,
@@ -97,7 +117,9 @@ def main() -> int:
     best = run_dir / "weights" / "best.pt"
     shutil.copy2(best, out / "best.pt")
 
-    gpu = torch.cuda.get_device_name(0) if torch.cuda.is_available() else None
+    gpu = None
+    if torch.cuda.is_available() and str(args.device) not in {"cpu", "mps"}:
+        gpu = torch.cuda.get_device_name(int(str(args.device).split(",")[0]))
     meta = {
         "config": args.config,
         "data": str(args.data),
@@ -110,7 +132,11 @@ def main() -> int:
         "best_epoch": trainer.stopper.best_epoch,
         "best_fitness_val_mAP50_95": float(trainer.stopper.best_fitness or 0.0),
         "train_wall_time_s": round(wall, 1),
+        "deadline_unix": args.deadline,
+        "stopped_by_deadline": guard["stopped_by_deadline"],
         "device": args.device,
+        "cuda_visible_devices": os.environ.get("CUDA_VISIBLE_DEVICES"),
+        "workers": args.workers,
         "gpu": gpu,
         "ultralytics": ul_version,
         "torch": torch.__version__,
