@@ -1,0 +1,25 @@
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Datasets and generated data (download from Kaggle, regenerate with src/prepare_data.py and src/tile.py)
+data/
+datasets/
+PCB_DATASET/
+label_check/
+
+# Training runs and large weights (the selected model goes to a GitHub release)
+runs/
+yolov8*.pt
+yolo11*.pt
+results/train/**/*.pt
+results/eval/_val/
+results.zip
