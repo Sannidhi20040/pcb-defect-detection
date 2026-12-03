@@ -45,7 +45,7 @@ The test boards were never seen in training and never used for any choice. Every
 
 ## Two configurations
 
-Both use YOLOv8s pretrained on COCO, SGD (lr0 0.01, momentum 0.937), the same augmentation, seed 0, and early stopping with patience 40 on val mAP50-95 ([`src/train.py`](src/train.py)).
+Both use YOLOv8s pretrained on COCO, SGD (lr0 0.01, momentum 0.937), the same augmentation, seed 0, and early stopping with patience 40 on val mAP50-95 (for B, measured on val tiles) ([`src/train.py`](src/train.py)).
 
 - **A: whole boards at imgsz 1280.** Each board is resized so its long side is 1280 pixels. Batch 8, up to 150 epochs.
 - **B: 640 x 640 tiles at native resolution.** Boards are cut into overlapping tiles (192 px overlap, [`src/tile.py`](src/tile.py)); tiles without defects are kept at 0.25 per tile with defects. Batch 16, up to 100 epochs. For evaluation, B predicts every tile of a board, shifts the boxes back to board coordinates and merges duplicates across tiles. Two merge methods were compared on val ([`results/merge_choice.json`](results/merge_choice.json)) and class-wise NMS at IoU 0.5 was used on test.
@@ -109,7 +109,9 @@ Model A was selected because it had the higher val mAP50-95 (0.441 against 0.392
 
 The evaluation above scores predictions at every confidence. For [`inference.py`](inference.py) a single threshold is needed, so I chose it on the val board only with [`scripts/choose_threshold.py`](scripts/choose_threshold.py), which refuses to run on test images. It keeps the threshold with the highest F1 over all val boxes (correct means same class and IoU at least 0.5). Result ([`results/threshold_A_val.json`](results/threshold_A_val.json)): confidence 0.52, val precision 0.931, recall 0.869, F1 0.899.
 
-This was run with model A's weights on an Apple M3 Mac (MPS). As a cross-check the script also scores val mAP on that machine: mAP50 0.874 and mAP50-95 0.438, against 0.888 and 0.441 from the Kaggle validator. The difference comes from `model.predict` and the Ultralytics validator preparing images differently (square letterbox against rectangular batches) and from the different hardware.
+This was run with model A's weights on an Apple M3 Mac (MPS). As a cross-check the script also scores val mAP on that machine: mAP50 0.874 and mAP50-95 0.438, against 0.888 and 0.441 from the Kaggle validator. The difference most likely comes from `model.predict` and the Ultralytics validator preparing images differently (square letterbox against rectangular batches) and from the different hardware.
+
+The choice is not sensitive within a narrow band, but it has a sharp lower edge ([`results/threshold_A_val.json`](results/threshold_A_val.json)). F1 stays between 0.896 and 0.899 for thresholds from 0.51 to 0.56. Below that it drops sharply: at 0.51 there are 27 false positives on the val board, and at 0.50 there are 124, with F1 falling to 0.792. The threshold should therefore not be lowered below 0.51.
 
 ## Samples from the test boards
 
@@ -156,6 +158,8 @@ pip install -r requirements.txt
 ```bash
 python src/prepare_data.py --src path/to/PCB_DATASET --out data/full
 ```
+
+The threshold script needs the model A weights in `models/` first (see [Use the model](#use-the-model)).
 
 ```bash
 python scripts/choose_threshold.py --weights models/pcb_defect_yolov8s_A.pt --data data/full/data.yaml
