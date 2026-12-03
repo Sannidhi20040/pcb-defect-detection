@@ -111,7 +111,7 @@ The evaluation above scores predictions at every confidence. For [`inference.py`
 
 This was run with model A's weights on an Apple M3 Mac (MPS). As a cross-check the script also scores val mAP on that machine: mAP50 0.874 and mAP50-95 0.438, against 0.888 and 0.441 from the Kaggle validator. The difference most likely comes from `model.predict` and the Ultralytics validator preparing images differently (square letterbox against rectangular batches) and from the different hardware.
 
-The choice is not sensitive within a narrow band, but it has a sharp lower edge ([`results/threshold_A_val.json`](results/threshold_A_val.json)). F1 stays between 0.896 and 0.899 for thresholds from 0.51 to 0.56. Below that it drops sharply: at 0.51 there are 27 false positives on the val board, and at 0.50 there are 124, with F1 falling to 0.792. The threshold should therefore not be lowered below 0.51.
+The choice is not sensitive within a narrow band, but it has a sharp lower edge. On the Mac predictions ([`results/threshold_A_val.json`](results/threshold_A_val.json)), F1 stays between 0.896 and 0.899 for thresholds from 0.51 to 0.56. Below that it drops sharply: at 0.51 there are 27 false positives on the val board, and at 0.50 there are 124, with F1 falling to 0.792. The Kaggle validator's val predictions ([`results/eval/predictions_A_val.json`](results/eval/predictions_A_val.json)) have almost no boxes between confidence 0.35 and 0.55, so exactly where the drop falls depends on the hardware, while 0.52 sits in a safe range in both. The threshold should therefore not be lowered below 0.51.
 
 ## Samples from the test boards
 
