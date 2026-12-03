@@ -11,4 +11,4 @@ The images were picked by fixed rules, not by hand:
 - `08`: the image with the most missed boxes.
 - `09`: the image with the lowest mean IoU among its correct detections.
 
-Per-image counts are in `samples.json`.
+Per-image counts are in [`results/samples_A_test.json`](../results/samples_A_test.json).

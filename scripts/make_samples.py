@@ -6,7 +6,7 @@ confidence threshold chosen on val (results/threshold_A_val.json). Only images f
 boards are accepted. Predictions at or above the threshold are matched to ground truth
 (same class, IoU >= 0.5, each ground-truth box used once).
 
-Each output image has three parts:
+Per-image counts go to results/samples_A_test.json. Each output image has three parts:
   left   ground truth: matched boxes in green, missed boxes (false negatives) in orange
   right  predictions: correct boxes (true positives) in green, false positives in red
   bottom native-resolution crops around errors first, then around correct detections
@@ -169,6 +169,7 @@ def main() -> int:
     for old in out_dir.glob("*.jpg"):
         old.unlink()
     listing = []
+    (a.out / "samples.json").unlink(missing_ok=True)
     for i, (kind, reason, n) in enumerate(picks, 1):
         r = res[n]
         title = (f"{n} (board {board_id(Path(n).stem)}, test) | conf >= {conf:.2f} | "
@@ -180,7 +181,7 @@ def main() -> int:
                         "tp": r["n_tp"], "fp": r["n_fp"], "missed": r["n_fn"], "f1": round(r["f1"], 3),
                         "mean_tp_iou": None if r["mean_tp_iou"] is None else round(r["mean_tp_iou"], 3)})
         print(fname, {k: listing[-1][k] for k in ("tp", "fp", "missed", "mean_tp_iou")})
-    (a.out / "samples.json").write_text(json.dumps({"conf": conf, "source": str(a.preds.relative_to(ROOT)),
+    (ROOT / "results" / "samples_A_test.json").write_text(json.dumps({"conf": conf, "source": str(a.preds.relative_to(ROOT)),
                                                     "match_iou": 0.5, "samples": listing}, indent=2))
     return 0
 
