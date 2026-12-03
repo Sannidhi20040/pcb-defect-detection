@@ -1,0 +1,11 @@
+{
+  "setup": 13.8,
+  "check_raw": 172.0,
+  "prepare": 81.6,
+  "tile": 100.7,
+  "training_mode": "parallel, A on GPU 0 and B on GPU 1",
+  "train_A_and_B": 5403.6,
+  "eval_val": 92.5,
+  "eval_test": 55.8,
+  "job_total_h": 1.64
+}

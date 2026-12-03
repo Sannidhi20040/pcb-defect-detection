@@ -1,0 +1,106 @@
+{
+  "conf": 0.52,
+  "source": "results/eval/predictions_A_test.json",
+  "match_iou": 0.5,
+  "samples": [
+    {
+      "file": "test_boards/01_typical_11_missing_hole_03.jpg",
+      "image": "11_missing_hole_03.jpg",
+      "kind": "typical",
+      "reason": "Missing_hole: image F1 closest to the class median (0.80)",
+      "tp": 4,
+      "fp": 1,
+      "missed": 1,
+      "f1": 0.8,
+      "mean_tp_iou": 0.728
+    },
+    {
+      "file": "test_boards/02_typical_11_mouse_bite_01.jpg",
+      "image": "11_mouse_bite_01.jpg",
+      "kind": "typical",
+      "reason": "Mouse_bite: image F1 closest to the class median (0.89)",
+      "tp": 4,
+      "fp": 0,
+      "missed": 1,
+      "f1": 0.889,
+      "mean_tp_iou": 0.775
+    },
+    {
+      "file": "test_boards/03_typical_11_open_circuit_02.jpg",
+      "image": "11_open_circuit_02.jpg",
+      "kind": "typical",
+      "reason": "Open_circuit: image F1 closest to the class median (0.91)",
+      "tp": 6,
+      "fp": 1,
+      "missed": 0,
+      "f1": 0.923,
+      "mean_tp_iou": 0.777
+    },
+    {
+      "file": "test_boards/04_typical_11_short_08.jpg",
+      "image": "11_short_08.jpg",
+      "kind": "typical",
+      "reason": "Short: image F1 closest to the class median (0.80)",
+      "tp": 4,
+      "fp": 1,
+      "missed": 1,
+      "f1": 0.8,
+      "mean_tp_iou": 0.616
+    },
+    {
+      "file": "test_boards/05_typical_11_spur_04.jpg",
+      "image": "11_spur_04.jpg",
+      "kind": "typical",
+      "reason": "Spur: image F1 closest to the class median (0.89)",
+      "tp": 4,
+      "fp": 0,
+      "missed": 1,
+      "f1": 0.889,
+      "mean_tp_iou": 0.713
+    },
+    {
+      "file": "test_boards/06_typical_11_spurious_copper_01.jpg",
+      "image": "11_spurious_copper_01.jpg",
+      "kind": "typical",
+      "reason": "Spurious_copper: image F1 closest to the class median (1.00)",
+      "tp": 5,
+      "fp": 0,
+      "missed": 0,
+      "f1": 1.0,
+      "mean_tp_iou": 0.758
+    },
+    {
+      "file": "test_boards/07_failure_10_spur_02.jpg",
+      "image": "10_spur_02.jpg",
+      "kind": "failure",
+      "reason": "most false positives on the test boards",
+      "tp": 4,
+      "fp": 3,
+      "missed": 1,
+      "f1": 0.667,
+      "mean_tp_iou": 0.697
+    },
+    {
+      "file": "test_boards/08_failure_10_short_05.jpg",
+      "image": "10_short_05.jpg",
+      "kind": "failure",
+      "reason": "most missed boxes on the test boards",
+      "tp": 2,
+      "fp": 2,
+      "missed": 3,
+      "f1": 0.444,
+      "mean_tp_iou": 0.716
+    },
+    {
+      "file": "test_boards/09_failure_10_missing_hole_03.jpg",
+      "image": "10_missing_hole_03.jpg",
+      "kind": "failure",
+      "reason": "lowest mean IoU of correct detections (loosest boxes)",
+      "tp": 4,
+      "fp": 2,
+      "missed": 1,
+      "f1": 0.727,
+      "mean_tp_iou": 0.582
+    }
+  ]
+}

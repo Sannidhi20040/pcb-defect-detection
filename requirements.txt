@@ -1,16 +1,8 @@
-# YOLOv5 PCB Defect Detection Requirements
-torch>=1.7.0
-torchvision>=0.8.1
-opencv-python>=4.5.0
-numpy>=1.18.5
-matplotlib>=3.2.2
-Pillow>=7.1.2
-PyYAML>=5.3.1
-pandas>=1.1.4
-seaborn>=0.11.0
-requests>=2.23.0
-scipy>=1.4.1
-tqdm>=4.64.0
-
-# For YOLOv5
-gitpython
+# Pipeline in src/ (prepare_data, tile, train, evaluate, summarize) and scripts/check_labels.py.
+# torch/torchvision are not pinned so Kaggle keeps its CUDA build; versions actually used
+# are recorded in results/train/*/train_meta.json and results/eval/metrics_*.json.
+ultralytics==8.4.200
+pyyaml>=6.0
+opencv-python>=4.8
+numpy>=1.24
+pillow>=10.0

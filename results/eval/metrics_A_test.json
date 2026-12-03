@@ -1,0 +1,158 @@
+{
+  "run": "A",
+  "split": "test",
+  "n_images": 92,
+  "weights": "/kaggle/working/results/train/config_A/best.pt",
+  "settings": {
+    "mode": "full",
+    "imgsz": 1280,
+    "tile": null,
+    "overlap_px": null,
+    "merge": null,
+    "conf": 0.001,
+    "nms_iou": 0.7,
+    "max_det": 300
+  },
+  "pipeline": {
+    "overall": {
+      "precision": 0.875862562543032,
+      "recall": 0.9201457470035367,
+      "mAP50": 0.9020610082641843,
+      "mAP50-95": 0.4173436759810498
+    },
+    "per_class": [
+      {
+        "class": "Missing_hole",
+        "images": 15,
+        "instances": 75,
+        "precision": 0.9317271543584674,
+        "recall": 0.9098402342518426,
+        "AP50": 0.885549019607843,
+        "AP50-95": 0.29998745589250425
+      },
+      {
+        "class": "Mouse_bite",
+        "images": 15,
+        "instances": 76,
+        "precision": 0.9549841033728956,
+        "recall": 0.8947368421052632,
+        "AP50": 0.9496309583709248,
+        "AP50-95": 0.4923799215884932
+      },
+      {
+        "class": "Open_circuit",
+        "images": 16,
+        "instances": 81,
+        "precision": 0.9400645511457038,
+        "recall": 0.9135802469135802,
+        "AP50": 0.9413921874197765,
+        "AP50-95": 0.4855710467844351
+      },
+      {
+        "class": "Short",
+        "images": 15,
+        "instances": 76,
+        "precision": 0.954453909247899,
+        "recall": 0.881578947368421,
+        "AP50": 0.893657878931793,
+        "AP50-95": 0.33780020515260273
+      },
+      {
+        "class": "Spur",
+        "images": 15,
+        "instances": 75,
+        "precision": 0.49129558669038914,
+        "recall": 0.9333333333333333,
+        "AP50": 0.7474960517123758,
+        "AP50-95": 0.3246469777089743
+      },
+      {
+        "class": "Spurious_copper",
+        "images": 16,
+        "instances": 82,
+        "precision": 0.9826500704428379,
+        "recall": 0.9878048780487805,
+        "AP50": 0.9946399535423927,
+        "AP50-95": 0.5636764487592889
+      }
+    ]
+  },
+  "ultralytics_validator": {
+    "overall": {
+      "precision": 0.8758625686540111,
+      "recall": 0.9201457458063448,
+      "mAP50": 0.9020610082641843,
+      "mAP50-95": 0.4173436759810498
+    },
+    "per_class": [
+      {
+        "class": "Missing_hole",
+        "images": 15,
+        "instances": 75,
+        "precision": 0.931727153859822,
+        "recall": 0.9098402270686896,
+        "AP50": 0.885549019607843,
+        "AP50-95": 0.29998745589250425
+      },
+      {
+        "class": "Mouse_bite",
+        "images": 15,
+        "instances": 76,
+        "precision": 0.954984112556764,
+        "recall": 0.8947368421052632,
+        "AP50": 0.9496309583709248,
+        "AP50-95": 0.4923799215884932
+      },
+      {
+        "class": "Open_circuit",
+        "images": 16,
+        "instances": 81,
+        "precision": 0.9400645512565179,
+        "recall": 0.9135802469135802,
+        "AP50": 0.9413921874197765,
+        "AP50-95": 0.4855710467844351
+      },
+      {
+        "class": "Short",
+        "images": 15,
+        "instances": 76,
+        "precision": 0.9544539316320764,
+        "recall": 0.881578947368421,
+        "AP50": 0.893657878931793,
+        "AP50-95": 0.33780020515260273
+      },
+      {
+        "class": "Spur",
+        "images": 15,
+        "instances": 75,
+        "precision": 0.49129558148498853,
+        "recall": 0.9333333333333333,
+        "AP50": 0.7474960517123758,
+        "AP50-95": 0.3246469777089743
+      },
+      {
+        "class": "Spurious_copper",
+        "images": 16,
+        "instances": 82,
+        "precision": 0.9826500811338984,
+        "recall": 0.9878048780487805,
+        "AP50": 0.9946399535423927,
+        "AP50-95": 0.5636764487592889
+      }
+    ]
+  },
+  "timing_ms_per_image": {
+    "median": 55.580693499905465,
+    "mean": 55.12978661112761,
+    "n_timed": 90,
+    "note": "wall time of model.predict per board incl. tiling and merging, one board at a time, FP32, excludes JPEG decode"
+  },
+  "env": {
+    "ultralytics": "8.4.200",
+    "torch": "2.11.0+cu130",
+    "python": "3.13.16",
+    "device": "0",
+    "gpu": "Tesla T4",
+    "machine": "Linux-6.18.55+-x86_64-with-glibc2.39"
+  }
+}
