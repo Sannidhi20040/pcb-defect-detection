@@ -16,6 +16,9 @@ datasets/
 PCB_DATASET/
 label_check/
 
+# Logs
+*.log
+
 # Training runs and large weights (the selected model goes to a GitHub release)
 runs/
 yolov8*.pt
