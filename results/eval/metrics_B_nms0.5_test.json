@@ -1,0 +1,95 @@
+{
+  "run": "B_nms0.5",
+  "split": "test",
+  "n_images": 92,
+  "weights": "/kaggle/working/results/train/config_B/best.pt",
+  "settings": {
+    "mode": "tiled",
+    "imgsz": 640,
+    "tile": 640,
+    "overlap_px": 192,
+    "merge": "nms:0.5",
+    "conf": 0.001,
+    "nms_iou": 0.7,
+    "max_det": 300
+  },
+  "pipeline": {
+    "overall": {
+      "precision": 0.8310737891245585,
+      "recall": 0.9535576195416895,
+      "mAP50": 0.8998704233945497,
+      "mAP50-95": 0.37708718993455037
+    },
+    "per_class": [
+      {
+        "class": "Missing_hole",
+        "images": 15,
+        "instances": 75,
+        "precision": 0.7819740986591784,
+        "recall": 0.8666666666666667,
+        "AP50": 0.7510390925690474,
+        "AP50-95": 0.16418788802651568
+      },
+      {
+        "class": "Mouse_bite",
+        "images": 15,
+        "instances": 76,
+        "precision": 0.9011364766863564,
+        "recall": 0.9594808699466932,
+        "AP50": 0.944453599096026,
+        "AP50-95": 0.4344966136624766
+      },
+      {
+        "class": "Open_circuit",
+        "images": 16,
+        "instances": 81,
+        "precision": 0.7837923956788581,
+        "recall": 0.9876543209876543,
+        "AP50": 0.904167319058887,
+        "AP50-95": 0.44994629861580904
+      },
+      {
+        "class": "Short",
+        "images": 15,
+        "instances": 76,
+        "precision": 0.840111584728762,
+        "recall": 0.9342105263157895,
+        "AP50": 0.9088009640514836,
+        "AP50-95": 0.3505098322998484
+      },
+      {
+        "class": "Spur",
+        "images": 15,
+        "instances": 75,
+        "precision": 0.8065013503746135,
+        "recall": 0.9733333333333334,
+        "AP50": 0.9120717730236074,
+        "AP50-95": 0.3613169828794244
+      },
+      {
+        "class": "Spurious_copper",
+        "images": 16,
+        "instances": 82,
+        "precision": 0.872926828619582,
+        "recall": 1.0,
+        "AP50": 0.9786897925682477,
+        "AP50-95": 0.5020655241232277
+      }
+    ]
+  },
+  "ultralytics_validator": null,
+  "timing_ms_per_image": {
+    "median": 300.2318234998711,
+    "mean": 299.5957744888478,
+    "n_timed": 90,
+    "note": "wall time of model.predict per board incl. tiling and merging, one board at a time, FP32, excludes JPEG decode"
+  },
+  "env": {
+    "ultralytics": "8.4.200",
+    "torch": "2.11.0+cu130",
+    "python": "3.13.16",
+    "device": "0",
+    "gpu": "Tesla T4",
+    "machine": "Linux-6.18.55+-x86_64-with-glibc2.39"
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "split_mode": "board",
+  "boards": {
+    "train": [
+      "01",
+      "05",
+      "06",
+      "07",
+      "08",
+      "09",
+      "12"
+    ],
+    "val": [
+      "04"
+    ],
+    "test": [
+      "10",
+      "11"
+    ]
+  },
+  "seed": 42,
+  "ratios": null,
+  "source": "/kaggle/input/datasets/akhatova/pcb-defects/PCB_DATASET",
+  "splits": {
+    "train": {
+      "images": 481,
+      "images_per_board": {
+        "01": 120,
+        "05": 60,
+        "06": 61,
+        "07": 60,
+        "08": 60,
+        "09": 60,
+        "12": 60
+      },
+      "boxes": {
+        "Missing_hole": 362,
+        "Mouse_bite": 356,
+        "Open_circuit": 342,
+        "Short": 356,
+        "Spur": 353,
+        "Spurious_copper": 361
+      }
+    },
+    "val": {
+      "images": 120,
+      "images_per_board": {
+        "04": 120
+      },
+      "boxes": {
+        "Missing_hole": 60,
+        "Mouse_bite": 60,
+        "Open_circuit": 59,
+        "Short": 59,
+        "Spur": 60,
+        "Spurious_copper": 60
+      }
+    },
+    "test": {
+      "images": 92,
+      "images_per_board": {
+        "10": 32,
+        "11": 60
+      },
+      "boxes": {
+        "Missing_hole": 75,
+        "Mouse_bite": 76,
+        "Open_circuit": 81,
+        "Short": 76,
+        "Spur": 75,
+        "Spurious_copper": 82
+      }
+    }
+  },
+  "warnings": []
+}

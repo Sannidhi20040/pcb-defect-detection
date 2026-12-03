@@ -1,0 +1,2 @@
+8afa62b26166a7ef658f994a94e0a351b2d3bca0
+https://github.com/Sannidhi20040/pcb-defect-detection.git branch fix/retrain-honest-eval

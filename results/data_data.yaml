@@ -1,0 +1,11 @@
+path: /kaggle/working/data/full
+names:
+  0: Missing_hole
+  1: Mouse_bite
+  2: Open_circuit
+  3: Short
+  4: Spur
+  5: Spurious_copper
+train: images/train
+val: images/val
+test: images/test

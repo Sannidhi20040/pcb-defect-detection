@@ -1,0 +1,21 @@
+{
+  "params": {
+    "tile": 640,
+    "overlap_px": 192,
+    "min_visibility": 0.5,
+    "empty_ratio": 0.25,
+    "seed": 42
+  },
+  "splits": {
+    "train": {
+      "tiles_with_boxes": 4127,
+      "empty_tiles_total": 10303,
+      "empty_tiles_kept": 1032
+    },
+    "val": {
+      "tiles_with_boxes": 761,
+      "empty_tiles_total": 4279,
+      "empty_tiles_kept": 190
+    }
+  }
+}

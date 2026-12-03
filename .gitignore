@@ -21,5 +21,6 @@ runs/
 yolov8*.pt
 yolo11*.pt
 results/train/**/*.pt
+models/*.pt
 results/eval/_val/
 results.zip

@@ -1,0 +1,158 @@
+{
+  "run": "A",
+  "split": "val",
+  "n_images": 120,
+  "weights": "/kaggle/working/results/train/config_A/best.pt",
+  "settings": {
+    "mode": "full",
+    "imgsz": 1280,
+    "tile": null,
+    "overlap_px": null,
+    "merge": null,
+    "conf": 0.001,
+    "nms_iou": 0.7,
+    "max_det": 300
+  },
+  "pipeline": {
+    "overall": {
+      "precision": 0.9280390954118366,
+      "recall": 0.8978329633392845,
+      "mAP50": 0.8877629307842235,
+      "mAP50-95": 0.44116748810167394
+    },
+    "per_class": [
+      {
+        "class": "Missing_hole",
+        "images": 20,
+        "instances": 60,
+        "precision": 0.977881770771541,
+        "recall": 1.0,
+        "AP50": 0.995,
+        "AP50-95": 0.5531568958786307
+      },
+      {
+        "class": "Mouse_bite",
+        "images": 20,
+        "instances": 60,
+        "precision": 1.0,
+        "recall": 0.9884615282325305,
+        "AP50": 0.995,
+        "AP50-95": 0.5323205697544089
+      },
+      {
+        "class": "Open_circuit",
+        "images": 20,
+        "instances": 59,
+        "precision": 0.9269689477484373,
+        "recall": 0.9322033898305084,
+        "AP50": 0.9762749221178108,
+        "AP50-95": 0.5905445475687596
+      },
+      {
+        "class": "Short",
+        "images": 20,
+        "instances": 59,
+        "precision": 0.7190866486587023,
+        "recall": 0.6779661016949152,
+        "AP50": 0.524795806493849,
+        "AP50-95": 0.15212146998199733
+      },
+      {
+        "class": "Spur",
+        "images": 20,
+        "instances": 60,
+        "precision": 1.0,
+        "recall": 0.888366760277752,
+        "AP50": 0.9373357080697201,
+        "AP50-95": 0.4584186639200012
+      },
+      {
+        "class": "Spurious_copper",
+        "images": 20,
+        "instances": 60,
+        "precision": 0.9442972052923396,
+        "recall": 0.9,
+        "AP50": 0.8981711480239618,
+        "AP50-95": 0.3604427815062459
+      }
+    ]
+  },
+  "ultralytics_validator": {
+    "overall": {
+      "precision": 0.9280390891239702,
+      "recall": 0.8978329625586973,
+      "mAP50": 0.8877629307842235,
+      "mAP50-95": 0.4415878240583869
+    },
+    "per_class": [
+      {
+        "class": "Missing_hole",
+        "images": 20,
+        "instances": 60,
+        "precision": 0.9778817638123866,
+        "recall": 1.0,
+        "AP50": 0.995,
+        "AP50-95": 0.5531568958786307
+      },
+      {
+        "class": "Mouse_bite",
+        "images": 20,
+        "instances": 60,
+        "precision": 1.0,
+        "recall": 0.9884615267050586,
+        "AP50": 0.995,
+        "AP50-95": 0.5323205697544089
+      },
+      {
+        "class": "Open_circuit",
+        "images": 20,
+        "instances": 59,
+        "precision": 0.926968920951929,
+        "recall": 0.9322033898305084,
+        "AP50": 0.9762749221178108,
+        "AP50-95": 0.5905445475687596
+      },
+      {
+        "class": "Short",
+        "images": 20,
+        "instances": 59,
+        "precision": 0.7190866267536632,
+        "recall": 0.6779661016949152,
+        "AP50": 0.524795806493849,
+        "AP50-95": 0.15212146998199733
+      },
+      {
+        "class": "Spur",
+        "images": 20,
+        "instances": 60,
+        "precision": 1.0,
+        "recall": 0.8883667571217013,
+        "AP50": 0.9373357080697201,
+        "AP50-95": 0.4584186639200012
+      },
+      {
+        "class": "Spurious_copper",
+        "images": 20,
+        "instances": 60,
+        "precision": 0.9442972232258419,
+        "recall": 0.9,
+        "AP50": 0.8981711480239618,
+        "AP50-95": 0.3629647972465236
+      }
+    ]
+  },
+  "timing_ms_per_image": {
+    "median": 49.47597699992912,
+    "mean": 50.00934988136239,
+    "n_timed": 118,
+    "note": "wall time of model.predict per board incl. tiling and merging, one board at a time, FP32, excludes JPEG decode"
+  },
+  "env": {
+    "ultralytics": "8.4.200",
+    "torch": "2.11.0+cu130",
+    "python": "3.13.16",
+    "device": "0",
+    "gpu": "Tesla T4",
+    "machine": "Linux-6.18.55+-x86_64-with-glibc2.39"
+  }
+}
